@@ -2,6 +2,7 @@
 using KrzaqRPG.Backend.WebApi.Core.Controllers;
 using KrzaqRPG.Backend.WebApi.CQRS.Commands.Travel.AddEvent;
 using KrzaqRPG.Backend.WebApi.CQRS.Commands.Travel.Begin;
+using KrzaqRPG.Backend.WebApi.CQRS.Commands.Travel.Cancel;
 using KrzaqRPG.Backend.WebApi.CQRS.Queries.Travel.GetDetails;
 using KrzaqRPG.Backend.WebApi.CQRS.Queries.Travel.GetEstimation;
 using Microsoft.AspNetCore.Mvc;
@@ -24,6 +25,15 @@ public class TravelsController(IMediator mediator) : ApiController
         CancellationToken cancellationToken)
     {
         return Ok(await mediator.Send(new GetTravelDetailsQuery { TravelId = travelId }, cancellationToken));
+    }
+
+    [HttpPatch("{travelId}/cancel")]
+    public async ValueTask<ActionResult> CancelTravel(
+        [FromRoute] int travelId,
+        CancellationToken cancellationToken)
+    {
+        await mediator.Send(new CancelTravelCommand { TravelId = travelId }, cancellationToken);
+        return NoContent();
     }
 
     [HttpGet("estimation")]

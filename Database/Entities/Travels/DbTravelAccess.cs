@@ -17,6 +17,7 @@ public interface IDbTravelAccess
 
     Task<int> RegisterTravelAsync(int characterId, IReadOnlyList<(int, TimeSpan)> paths, CancellationToken ct = default);
     Task<DbTravel?> GetTravelAsync(int travelId, CancellationToken ct = default);
+    Task<bool> CancelTravelAsync(int travelId, CancellationToken ct = default);
     Task<IReadOnlySet<DbTravel>> GetAllOngoingTravelsAsync(CancellationToken ct = default);
 
     Task<bool> PathExistsAsync(int pathId, CancellationToken ct = default);
@@ -117,6 +118,28 @@ internal class DbTravelAccess(Db db) : IDbTravelAccess
                 StartTimestamp = t.StartTimestamp,
             })
             .FirstOrDefaultAsync(ct);
+    }
+
+    public async Task<bool> CancelTravelAsync(int travelId, CancellationToken ct = default)
+    {
+        var travel = await db.Travels
+            .Include(t => t.Character)
+            .ThenInclude(c => c.CurrentPath)
+            .FirstOrDefaultAsync(t => t.Id == travelId, ct);
+
+        if (travel is null || travel.Completed || travel.Character.CurrentTravelId != travelId)
+            return false;
+
+        if (travel.Character.CurrentPath is { } currentPath)
+        {
+            travel.Character.CurrentAreaId = currentPath.StartAreaId;
+            travel.Character.CurrentPathId = null;
+        }
+
+        travel.Character.CurrentTravelId = null;
+        travel.Completed = true;
+        await db.SaveChangesAsync(ct);
+        return true;
     }
 
     public async Task<IReadOnlySet<DbTravel>> GetAllOngoingTravelsAsync(CancellationToken ct = default)

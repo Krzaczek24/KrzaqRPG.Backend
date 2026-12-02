@@ -66,6 +66,9 @@ public enum ErrorCode
     [HttpStatus(HttpStatusCode.NotFound)]
     [Description("Travel not found")]
     TravelNotFound,
+    [HttpStatus(HttpStatusCode.Conflict)]
+    [Description("Travel is not active")]
+    TravelNotActive,
 
     [HttpStatus(HttpStatusCode.Conflict)]
     [Description($"Invalid travel paths has been found: [{{{ErrorParams.InvalidPathIds}}}]")]

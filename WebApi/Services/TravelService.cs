@@ -11,6 +11,7 @@ public interface ITravelService
     ValueTask<DbTravel?> GetTravelAsync(int travelId, CancellationToken cancellationToken = default);
     ValueTask<IReadOnlyList<DbPath>> GetTravelPathsAsync(IList<int> pathIds, CancellationToken cancellationToken = default);
     ValueTask<int> RegisterTravelAsync(int characterId, IList<int> pathIds, CancellationToken cancellationToken = default);
+    ValueTask<bool> CancelTravelAsync(int travelId, CancellationToken cancellationToken = default);
     ValueTask<IReadOnlyDictionary<int, TimeSpan>> ComputeTravelTimeAsync(IList<int> pathIds, CancellationToken cancellationToken = default);
     ValueTask<IReadOnlySet<(int, int)>> GetInvalidTravelPathsAsync(IList<int> pathIds, CancellationToken cancellationToken = default);
 }
@@ -27,6 +28,11 @@ internal class TravelService(
     public async ValueTask<DbTravel?> GetTravelAsync(int travelId, CancellationToken cancellationToken = default)
     {
         return await access.GetTravelAsync(travelId, cancellationToken);
+    }
+
+    public async ValueTask<bool> CancelTravelAsync(int travelId, CancellationToken cancellationToken = default)
+    {
+        return await access.CancelTravelAsync(travelId, cancellationToken);
     }
 
     public async ValueTask<IReadOnlyList<DbPath>> GetTravelPathsAsync(IList<int> pathIds, CancellationToken cancellationToken = default)
