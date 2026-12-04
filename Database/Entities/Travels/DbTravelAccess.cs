@@ -103,6 +103,7 @@ internal class DbTravelAccess(Db db) : IDbTravelAccess
                         Distance = tp.Path.Distance,
                         DangerLevel = tp.Path.DangerLevel,
                         DangerProbability = tp.Path.DangerProbability,
+                        StartAreaId = tp.Path.StartAreaId,
                         EndAreaId = tp.Path.EndAreaId,
                     },
                     TravelTime = tp.TravelTime,

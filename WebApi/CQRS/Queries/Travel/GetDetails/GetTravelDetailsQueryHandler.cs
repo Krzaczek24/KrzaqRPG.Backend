@@ -21,7 +21,8 @@ public class GetTravelDetailsQueryHandler(ITravelService travelService) : IReque
             DangerLevel = tp.Path.DangerLevel,
             DangerProbability = tp.Path.DangerProbability,
             TravelTime = tp.TravelTime,
-            TargetAreaId = tp.Path.EndAreaId,
+            StartAreaId = tp.Path.StartAreaId,
+            EndAreaId = tp.Path.EndAreaId,
             EventsGenerated = tp.EventsInitialized,
             Events = [.. tp.Events.Select(tpe => new GetTravelDetailsPathEventDto
             {

@@ -36,7 +36,8 @@ public class GetTravelDetailsPathDto
     public required int DangerLevel { get; init; }
     public required decimal DangerProbability { get; init; }
     public required TimeSpan TravelTime { get; init; }
-    public required int TargetAreaId { get; init; }
+    public required int StartAreaId { get; init; }
+    public required int EndAreaId { get; init; }
     public required bool EventsGenerated { get; init; }
     public required IReadOnlyList<GetTravelDetailsPathEventDto> Events { get; init; }
 }
